@@ -86,8 +86,8 @@ The [GDG Engineering official website](https://www.gabrieledelgiovine.it/) prese
 | Product | Official website | Public demo / LinkedIn post |
 |---|---|---|
 | **GDG.SP.ADOProvider** | [Official product page](https://www.gabrieledelgiovine.it/products/ADOProvider/) | [ADOProvider in action — video demo](https://www.linkedin.com/posts/gabriele-del-giovine-976626_gdgspadoprovider-in-azione-demo-livello-ugcPost-7519042942741905409-Ib1n) · [Technical product post](https://www.linkedin.com/posts/gabriele-del-giovine-976626_httpslnkdindreeup6a-treat-sharepoint-activity-7500930892006219776-1Kx8) |
-| **GDG SPMigrator / GDG.SP.Migration** | [Official product page](https://www.gabrieledelgiovine.it/products/SPMigration) | [Migration facts and outcomes — LinkedIn post](https://it.linkedin.com/posts/gabriele-del-giovine-976626_gdg-spmigration-per-sharepoint-fatti-activity-7508832210918080514-rfpq) |
-| **GDG.SPFX.Bridge / GDGSPFxBridge** | [Official product page](https://www.gabrieledelgiovine.it/products/GDGSPFxBridge) | [SPFx ↔ Wisej.NET — video demo](https://www.linkedin.com/posts/gabriele-del-giovine-976626_what-youre-seeing-in-the-video-is-sharepoint-activity-7497553165131898881-JQap) |
+| **GDG.SP.Migration** | [Official product page](https://www.gabrieledelgiovine.it/products/SPMigration) | [Migration facts and outcomes — LinkedIn post](https://it.linkedin.com/posts/gabriele-del-giovine-976626_gdg-spmigration-per-sharepoint-fatti-activity-7508832210918080514-rfpq) |
+| **GDG.SPFX.Bridge** | [Official product page](https://www.gabrieledelgiovine.it/products/GDGSPFxBridge) | [SPFx ↔ Wisej.NET — video demo](https://www.linkedin.com/posts/gabriele-del-giovine-976626_what-youre-seeing-in-the-video-is-sharepoint-activity-7497553165131898881-JQap) |
 | **GDG.SP.TemplateManager** | [Official product page](https://www.gabrieledelgiovine.it/products/SPTemplateManager) | Video link not yet publicly verified |
 
 **Other public demonstration:** [Passero Framework — Episode 1, low-code approach (LinkedIn video post)](https://it.linkedin.com/posts/gabriele-del-giovine-976626_passero-framework-ep1-la-modalit%C3%A0-low-activity-7400860628934070272-fPsy).
