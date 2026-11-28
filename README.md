@@ -1,7 +1,7 @@
 <div align="center">
 
 # Gabriele Del Giovine
-## SharePoint & .NET Engineering Portfolio
+## Microsoft, SharePoint, .NET & Product Engineering Portfolio
 
 ### I design and build real software products — not just demos or isolated customizations.
 
@@ -11,6 +11,8 @@
 ![.NET](https://img.shields.io/badge/.NET-Framework_4.8_%7C_Modern_.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![SharePoint](https://img.shields.io/badge/Microsoft_SharePoint-Online_%7C_Server_SE-038387?style=for-the-badge&logo=microsoftsharepoint&logoColor=white)
 ![Microsoft 365](https://img.shields.io/badge/Microsoft_365-Integration-5E5E5E?style=for-the-badge&logo=microsoft&logoColor=white)
+![Wisej.NET](https://img.shields.io/badge/Wisej.NET-Enterprise_Web_Apps-0B5CAD?style=for-the-badge)
+![Blazor](https://img.shields.io/badge/ASP.NET_Core-Blazor-512BD4?style=for-the-badge)
 
 <br/>
 
@@ -27,7 +29,9 @@
 
 I work primarily on **enterprise .NET and Microsoft SharePoint engineering**, with an emphasis on solving integration problems that usually require substantial custom development.
 
-The projects below are not tutorial exercises. They are engineering products designed around real operational constraints such as:
+The portfolio combines proprietary engineering products, public showcases and reference implementations. Individual demonstration projects are identified as such.
+
+The projects below are not merely tutorial exercises. They are engineering products designed around real operational constraints such as:
 
 - SharePoint Online and SharePoint Server interoperability
 - legacy and modern .NET coexistence
@@ -73,7 +77,7 @@ flowchart LR
 | Product | Engineering problem | What it demonstrates |
 |---|---|---|
 | **GDG.SP.ADOProvider** | Access SharePoint lists, files and attachments through familiar .NET data APIs | ADO.NET provider, SQL parser/optimizer, CAML/OData/REST, relational operators, Dapper and real WinForms applications |
-| **GDG SPMigrator** | Move SharePoint structures, permissions and content | migration orchestration, provisioning, ACL/identity mapping and recovery |
+| **GDG SPMigrator** | Migrate SharePoint structures, permissions and content, including Online-to-Online scenarios | migration orchestration, provisioning, ACL/identity mapping and recovery |
 | **GDG.SPFX.Bridge** | Connect modern SharePoint experiences to server-side .NET | SPFx, browser/server messaging, host context, CRUD integration and lifecycle coordination |
 | **GDG.SP.TemplateManager** | Capture and reuse SharePoint configurations and selected content | portable `.gdgspt` packages, inspection, compatibility analysis, target provisioning, gallery integration and LIVE-oriented validation |
 
@@ -112,7 +116,7 @@ The [GDG Engineering official website](https://www.gabrieledelgiovine.it/) prese
 
 </div>
 
-`GDG.SP.ADOProvider` exposes SharePoint lists, document libraries and list attachments through a standard **ADO.NET programming model** and a SQL-like language. It has a **REST-only runtime**, with no CSOM dependency, and targets `net48` and `net8.0`, against **SharePoint Online** and **SharePoint Server Subscription Edition**.
+`GDG.SP.ADOProvider` (technical assembly: `GDG.SharePoint.ADOProvider`) exposes SharePoint lists, document libraries and list attachments through a standard **ADO.NET programming model** and a SQL-like language. It has a **REST-only runtime**, with no CSOM dependency, and documents `net48` and `net8.0` as its provider-library targets, against **SharePoint Online** and **SharePoint Server Subscription Edition**.
 
 ### Developer-facing API
 
@@ -149,6 +153,8 @@ ORDER BY O.ID;
 
 ### From a provider API to working line-of-business demonstrations
 
+A separate public [MiniERP Dapper showcase](https://github.com/gdelgiovine/GDG.SharePoint.ADOProvider.WinFormsMiniErpDapper) demonstrates strongly typed POCOs, Dapper queries, lookup relationships and SharePoint list attachments using the provider rather than direct SharePoint REST calls.
+
 Three independent **Windows Forms MiniERP variants** now demonstrate the same three-list scenario: **Agents, Customers, Orders**, with lookup relationships and item attachments.
 
 | Demonstration | Main data-access pattern | Engineering proof |
@@ -161,7 +167,7 @@ The desktop examples reuse a connection-management component supporting **WebVie
 
 ### Validation and release discipline
 
-The source currently documents **`1.0.2-rc.1` as a release candidate**, **not** as a published stable release or public NuGet package. It includes Windows demo applications, offline conformance suites, SharePoint Online/Server SE LIVE test paths, and formal packaging/validation gates for both target frameworks. Recent work also addresses plan-cache concurrency.
+The portfolio's documented provider milestone is **`1.0.2-rc.1` as a release candidate**, **not** as a published stable release or public NuGet package. It includes Windows demo applications, offline conformance suites, SharePoint Online/Server SE LIVE test paths, and formal packaging/validation gates for both target frameworks. Recent work also addresses plan-cache concurrency.
 
 > **Engineering principle:** the provider must preserve query semantics and make SharePoint's actual limits explicit; it does not pretend that SharePoint is SQL Server.
 
@@ -188,7 +194,7 @@ The source currently documents **`1.0.2-rc.1` as a release candidate**, **not** 
 
 [**Official website →**](https://www.gabrieledelgiovine.it/products/SPMigration) · [**LinkedIn migration results →**](https://it.linkedin.com/posts/gabriele-del-giovine-976626_gdg-spmigration-per-sharepoint-fatti-activity-7508832210918080514-rfpq)
 
-`GDG SPMigrator` addresses the practical complexity of moving SharePoint workloads from on-premises environments to Microsoft 365.
+`GDG SPMigrator` addresses the practical complexity of SharePoint migration, including **SharePoint On-Premises → SharePoint Online** and **SharePoint Online → SharePoint Online** scenarios.
 
 The product is built around a migration pipeline rather than a simple copy command.
 
@@ -210,7 +216,7 @@ Validation / progress / diagnostics
 
 Engineering areas include:
 
-- SharePoint On-Premises → SharePoint Online migration
+- SharePoint On-Premises → SharePoint Online and Online → Online migration
 - target site provisioning
 - source/target language alignment
 - list and document-library migration
@@ -400,7 +406,7 @@ Direct SOURCE-to-TARGET provisioning also exists; it uses the shared extraction/
 
 ### Opt-in CSOM read optimizations
 
-The 0.6.7 source candidate adds independent, explicitly enabled optimizations for extraction and provisioning metadata reads. A benchmark-oriented test suite compares standard **OFF** and optimized **ON** paths and checks fidelity, rather than assuming fewer round trips automatically imply equivalent results.
+The 0.6.7 development candidate documents independent, explicitly enabled optimizations for extraction and provisioning metadata reads. A benchmark-oriented test suite compares standard **OFF** and optimized **ON** paths and checks fidelity, rather than assuming fewer round trips automatically imply equivalent results.
 
 ### Platform and validation status
 
@@ -525,7 +531,9 @@ The same product-engineering approach is used in other projects.
 
 [![Repository](https://img.shields.io/badge/GitHub-GDG.PortMonitor-181717?style=for-the-badge&logo=github)](https://github.com/gdelgiovine/GDG.PortMonitor)
 
-A Windows print-port and document-conversion orchestration system that combines:
+A Windows print-queue processing and document-conversion orchestration system. The native port monitor receives spool jobs, forwards print streams to a Windows service, detects PostScript/PCL/XPS input and dispatches configured external PDF converters. The public source documents version **0.4.28** and an **AGPL-3.0-only** license.
+
+Its engineering components include:
 
 - a native Windows Port Monitor
 - Windows Print Spooler integration
@@ -542,13 +550,25 @@ This project demonstrates low-level Windows integration and managed/native archi
 
 ---
 
+## GDG.PDFDistiller — independent converter engine (experimental)
+
+**Distinct from the older [GDGPDFDistiller REST-API](https://github.com/gdelgiovine/GDGPDFDistiller)**, which wraps Ghostscript/GhostPCL and iText, this newer project explores a standalone C# print-language interpreter and PDF writer without requiring Ghostscript as its conversion runtime.
+
+- PostScript execution pipeline: paths, images, binary filters, selected Type 42/Type 3 fonts and shading support under active development.
+- PCL 5/PCL XL interpretation, robust PDF/A conformance and real-document visual/text fidelity remain development goals, **not certified production capabilities**.
+- Searchable text, font embedding, accurate layout and regression fixtures are explicit acceptance concerns.
+- Code provenance: Ghostscript is only an external behavioral reference; reusable MIT-licensed Aspose.PDF-FOSS components may be adapted with attribution.
+- **Source currently private.** This entry summarizes architecture and direction; it does not imply public availability or a completed converter.
+
+---
+
 ## Passero Framework
 
 [![Repository](https://img.shields.io/badge/GitHub-PasseroFramework-181717?style=for-the-badge&logo=github)](https://github.com/gdelgiovine/PasseroFramework)
 
 [**LinkedIn post with video — Passero Framework Ep. 1 →**](https://it.linkedin.com/posts/gabriele-del-giovine-976626_passero-framework-ep1-la-modalit%C3%A0-low-activity-7400860628934070272-fPsy)
 
-An MVVM-oriented framework for enterprise applications, with areas including:
+A public **Wisej.NET-focused** MVVM framework for enterprise line-of-business web applications, with areas including:
 
 - generic ViewModels
 - repository patterns
@@ -568,9 +588,17 @@ This demonstrates framework design and reusable application architecture rather 
 
 [![Repository](https://img.shields.io/badge/GitHub-RazorBlazorDataExchange-181717?style=for-the-badge&logo=github)](https://github.com/gdelgiovine/RazorBlazorDataExchange)
 
-An integration project focused on bidirectional communication between Razor/MVC and .NET Blazor application components.
+A public multi-targeted (**.NET 8 / 9 / 10 / 11**) integration library for bidirectional, in-process communication between ASP.NET Core Razor Pages/MVC requests and **Blazor Server** components. The project README documents core version **0.7.0**. Its singleton broker partitions subscriptions and shared state by session, with optional SSE-based updates to the existing Razor page DOM.
 
 It reflects the same recurring interest in solving boundaries between application models rather than treating each technology as an isolated silo.
+
+---
+
+## Enterprise .NET modernization and web applications
+
+Alongside SharePoint, I design enterprise line-of-business applications using **Wisej.NET**, **ASP.NET Core**, **Blazor Server**, WinForms and reusable MVVM/data-access components. Wisej.NET and Blazor are different architectural approaches; technology choice depends on UI requirements, migration constraints, application lifecycle and operations. Examples include modernization of existing WinForms/.NET Framework software, mixed Razor/Blazor applications, reporting, data-bound workflows and integration with Microsoft 365.
+
+The public [Passero Framework](https://github.com/gdelgiovine/PasseroFramework) and [RazorBlazorDataExchange](https://github.com/gdelgiovine/RazorBlazorDataExchange) repositories demonstrate these capabilities from different angles.
 
 ---
 
@@ -578,12 +606,15 @@ It reflects the same recurring interest in solving boundaries between applicatio
 
 I am interested in **long-term technical collaborations** where deep .NET and Microsoft platform engineering is more valuable than short-term staff augmentation.
 
+Collaboration models include specialist subcontracting, joint product development, component integration/licensing, technical evaluations and **white-label** delivery where contractually agreed. These collaborations can complement a partner's team and customer relationship rather than replace them.
+
 Relevant scenarios include:
 
 - software companies building Microsoft 365 / SharePoint products
 - Microsoft partners and system integrators
 - ISVs integrating SharePoint into existing .NET products
-- enterprise teams modernizing .NET Framework systems
+- enterprise teams modernizing .NET Framework, WinForms or business applications toward Wisej.NET / Blazor
+- print-processing and PDF-conversion product teams requiring Windows Spooler or document-workflow integration
 - organizations with complex SharePoint Online / Server coexistence
 - migration-product and SharePoint provisioning teams
 - product engineering groups that need senior architecture and implementation capability
@@ -640,6 +671,7 @@ Former **Microsoft MVP (2002–2010)**.
 My work focuses primarily on:
 
 - C# and .NET
+- Wisej.NET, ASP.NET Core and Blazor Server
 - Microsoft SharePoint / Microsoft 365
 - enterprise application architecture
 - data-access technologies
